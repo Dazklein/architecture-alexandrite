@@ -1,0 +1,14 @@
+﻿@startuml
+
+autonumber
+
+Operator -> MES
+MES -> "MES API"
+"MES API" -> Redis : Запрос в кэш
+Redis --> "MES db" : Кэш-промах (запись)
+"MES db" --> Redis : Запись в кэш
+Redis --> "MES API" : Кэш-попадание (чтение)
+"MES API" -> MES
+MES -> Operator
+
+@enduml
